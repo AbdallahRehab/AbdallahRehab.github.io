@@ -16,6 +16,10 @@
       ],
       "technologies": ["Flutter", "Dart", "BLoC", "Clean Architecture", "Drift (SQLite)", "Supabase", "PostgreSQL + RLS", "Offline-first Sync", "On-device ML (OCR)", "PBKDF2 App Lock", "AES-GCM Encryption", "Localization (RTL)", "bloc_test · mocktail", "GitHub Actions"],
       "storyStages": ["Spec", "Architecture", "Offline-first Sync", "On-device ML", "Accounting Audit", "Bank SMS (v1.2)"],
+      "featureShots": [
+        "assets/images/projects/daftary_home_dark.jpg",
+        "assets/images/projects/daftary_person_ar.jpg"
+      ],
       "cover": "assets/images/projects/daftary_cover.jpg",
       "gallery": [
         "assets/images/projects/daftary_1.jpg",
@@ -44,7 +48,10 @@
       ],
       "technologies": ["Flutter", "CI/CD", "Secure Storage", "Encrypted Communication"],
       "storyStages": ["Legacy Codebase", "Refactor", "Modularize", "Optimize", "Secure", "Ship"],
-      "links": {}
+      "links": {
+        "ios": "https://apps.apple.com/eg/app/saudi-german-health/id1574165966",
+        "android": "https://play.google.com/store/apps/details?id=com.sgh.saudigermanhealth.app.sghmobileapp&hl=en"
+      }
     },
     {
       "name": "WalaOne",
@@ -52,7 +59,7 @@
       "domain": "Loyalty & Rewards",
       "scaleLabel": "3M+ users",
       "platforms": ["ios", "android"],
-      "context": "Loyalty & rewards app for WalaPlus, part of a product suite serving 3M+ users across the loyalty ecosystem with 4.5+ app store ratings.",
+      "context": "Loyalty & rewards app for WalaPlus, part of a product suite serving 7M+ users across the loyalty ecosystem with 4.5+ app store ratings.",
       "challenge": "Slow load times and a monolithic codebase were limiting growth and making new features costly to ship.",
       "contribution": "Owned performance and architecture work — introduced caching, refactored core modules into a modular architecture, and built out unit test coverage.",
       "impact": [
@@ -91,9 +98,9 @@
       "name": "WalaPlus",
       "tagline": "Loyalty & Rewards App",
       "domain": "Loyalty & Rewards",
-      "scaleLabel": "3M+ users",
+      "scaleLabel": "4M+ users",
       "platforms": ["ios", "android"],
-      "context": "The original WalaPlus loyalty and rewards app for employees and customers, part of the 3M+-user product suite.",
+      "context": "The original WalaPlus loyalty and rewards app for employees and customers, part of the 7M+-user product suite.",
       "challenge": "Performance and security needed to be strengthened without disrupting a live, high-traffic app.",
       "contribution": "Implemented caching and API optimizations, added Mocktail-based unit testing, and applied a threat model to harden the app against reverse engineering and man-in-the-middle attacks.",
       "impact": [
@@ -123,8 +130,8 @@
       ],
       "technologies": ["Flutter", "In-App Payments", "Booking Systems"],
       "links": {
-        "ios": "https://weddngo.com/en/",
-        "android": "https://play.google.com/store/search?q=weddngo&c=apps"
+        "ios": "https://apps.apple.com/lb/app/weddngo/id1597117560",
+        "android": "https://play.google.com/store/apps/details?id=com.weddngo.client"
       }
     },
     {

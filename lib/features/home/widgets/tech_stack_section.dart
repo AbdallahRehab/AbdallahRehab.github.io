@@ -239,39 +239,41 @@ class _MarqueeState extends State<_Marquee>
     super.dispose();
   }
 
-  Widget _run(BuildContext context, {Key? key}) {
+  Widget _run(BuildContext context, {Key? key}) => Row(
+    key: key,
+    mainAxisSize: MainAxisSize.min,
+    children: _entries(context),
+  );
+
+  List<Widget> _entries(BuildContext context) {
     final p = context.palette;
     final style = AppType.h3(context, size: AppType.fluid(context, 18, 22));
-    return Row(
-      key: key,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        for (final (icon, label) in _Marquee._items)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 22),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const SizedBox(width: 30),
-                if (icon != null) ...[
-                  Icon(icon, size: 22, color: p.ink.withValues(alpha: 0.85)),
-                  const SizedBox(width: 12),
-                ],
-                Text(label, style: style),
-                const SizedBox(width: 30),
-                Container(
-                  width: 5,
-                  height: 5,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: p.signal,
-                  ),
-                ),
+    return [
+      for (final (icon, label) in _Marquee._items)
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 22),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const SizedBox(width: 30),
+              if (icon != null) ...[
+                Icon(icon, size: 22, color: p.ink.withValues(alpha: 0.85)),
+                const SizedBox(width: 12),
               ],
-            ),
+              Text(label, style: style),
+              const SizedBox(width: 30),
+              Container(
+                width: 5,
+                height: 5,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: p.signal,
+                ),
+              ),
+            ],
           ),
-      ],
-    );
+        ),
+    ];
   }
 
   @override
@@ -287,7 +289,7 @@ class _MarqueeState extends State<_Marquee>
         child: PageColumn(
           child: Wrap(
             alignment: WrapAlignment.center,
-            children: [_run(context)],
+            children: _entries(context),
           ),
         ),
       );

@@ -220,7 +220,7 @@ A two-theme, single-signal palette: warm olive neutrals with one acid-lime accen
 
 A single 1200px column centred with a fluid side gutter (16px on phones to 32px on desktop). Each section is a full-bleed band with a faint top hairline and fluid vertical padding (64px to 120px); headers sit above content with 36px to 64px below them. The page reads top to bottom as bands, not as a dashboard.
 
-Content inside bands is mostly hairline rows: the experience timeline (date column, node, body), the pillar row (four columns each topped by a 1px rule whose lime segment grows on hover), the skills ledger (category over a dotted inline list), the AI-workflow list, and the users-per-product chart (product name and domain on the left, a proportional bar with the product's measured outcomes beneath it on a shared 0 to 4M axis on the right). Only case studies use a grid: two equal columns of panels with a 12px gap.
+Content inside bands is mostly hairline rows: the experience timeline (date column, node, body), the pillar row (four columns each topped by a 1px rule whose lime segment grows on hover), the skills ledger (category over a dotted inline list), the AI-workflow list, and the users-per-product chart (product name and domain on the left, a proportional bar with the product's measured outcomes beneath it on a shared 0 to 4M axis on the right). Only case studies use a grid: one full-width featured panel, then two equal columns of panels, with a 12px gap.
 
 Responsive behavior: the nav collapses to a menu below 860px; two-column compositions (hero 1.25fr/1fr, about, contact, case-study grid) stack below roughly 900px; the case-study dialog's label column stacks under 560px. On phones the hero keeps text first and the portrait after.
 
@@ -265,6 +265,7 @@ Small pills: `surface` fill, 1px `line` border, caption type at 12.5px in `inkMu
 - **Shadow Strategy:** none (see Elevation & Depth).
 - **Border:** 1px `lineFaint`, strengthening to `line` on hover.
 - **Internal Padding:** 20px to 32px fluid.
+- **Featured variant:** a project whose config lists `featureShots` leads the section at full width: the same panel and text on the left, two real product screens bleeding off the bottom edge on the right (below the text on phones). The screens lift 8px and 20px on hover/focus; no lift under reduced motion.
 - **Content order:** name at 30px to 40px display, a caption line of domain and user scale, platform glyphs at top right, context paragraph, one headline outcome beside a 7px `signal` dot, up to four tags, then "Read case study" with a 32px arrow circle that turns on hover.
 
 ### Inputs / Fields
@@ -275,6 +276,21 @@ A 72px bar filled with `ground`; its bottom hairline appears (`line`) only once 
 
 ### Users-per-Product Chart (signature)
 One calibrated instrument: every product's bar is a 12px `signal` pill on a shared 0 to 4M axis with `line` gridlines and caption ticks, its value in numeral type at the bar's end, and its own measured outcomes on a full-width caption line under the bar in `inkMuted`. Bars grow to their true proportion on entry; hovering a row dims the others toward `line`.
+
+### Service Rows
+Hairline rows: title in display type, what it covers in body, then the project that proves it with one measured result and a 32px arrow circle. The whole row opens that case study. No service is listed without a project behind it.
+
+### Feature Trail (AI section, signature)
+One real feature as a rail of six stops, reusing the timeline's 11px nodes. The rail fills in `accentInk` up to the chosen stop. Below it, "My call" in title type and "Handed to AI" in body, plus a link to the public document. On phones the rail turns vertical and each stop unfolds in place.
+
+### Certificate Proof
+Claims as hairline rows whose top rule fills in `accentInk` when chosen, with the matching certificate beside them (under the claim on phones). Certificates keep their own colours, open larger in a dialog, and always link to the issuer's validation page.
+
+### Recommendation Rows
+The person (name linking to their profile, role, how they worked together) on the left, one exact passage in title type on the right, the full text unfolding under it. No avatars, stars or quote-mark ornaments. On phones the quote comes first.
+
+### Static Case Pages
+`web/work/<slug>/` repeats each case study as plain HTML with the same tokens (`web/work/case.css`), generated from `assets/config.json`. Theme follows the browser preference.
 
 ### Motion
 - **Easing:** expo-out `cubic-bezier(0.16, 1, 0.3, 1)` for sweeps, reveals, and growth; ease-out `cubic-bezier(0.2, 0.7, 0.2, 1)` for small state changes.

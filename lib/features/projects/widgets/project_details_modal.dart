@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/case_page.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/pressable.dart';
@@ -28,8 +30,7 @@ class ProjectDetailsModal extends StatelessWidget {
     final tech = (project['technologies'] as List<dynamic>? ?? [])
         .cast<String>();
     final cover = project['cover'] as String?;
-    final gallery = (project['gallery'] as List<dynamic>? ?? [])
-        .cast<String>();
+    final gallery = (project['gallery'] as List<dynamic>? ?? []).cast<String>();
     final pad = AppType.fluid(context, 20, 40);
     final size = MediaQuery.sizeOf(context);
 
@@ -221,44 +222,51 @@ class ProjectDetailsModal extends StatelessWidget {
                     ],
                   ),
                 ),
-              if (links['ios'] != null ||
-                  links['android'] != null ||
-                  links['download'] != null ||
-                  links['source'] != null) ...[
-                const SizedBox(height: 24),
-                Wrap(
-                  spacing: Space.gap,
-                  runSpacing: Space.gap,
-                  children: [
-                    if (links['ios'] != null)
-                      PillButton(
-                        label: 'App Store',
-                        icon: FontAwesomeIcons.apple.data,
-                        onPressed: () => Pressable.open(links['ios']),
+              const SizedBox(height: 24),
+              Wrap(
+                spacing: Space.gap,
+                runSpacing: Space.gap,
+                children: [
+                  if (links['ios'] != null)
+                    PillButton(
+                      label: 'App Store',
+                      icon: FontAwesomeIcons.apple.data,
+                      onPressed: () => Pressable.open(links['ios']),
+                    ),
+                  if (links['android'] != null)
+                    PillButton(
+                      label: 'Google Play',
+                      icon: FontAwesomeIcons.googlePlay.data,
+                      variant: PillVariant.outline,
+                      onPressed: () => Pressable.open(links['android']),
+                    ),
+                  if (links['download'] != null)
+                    PillButton(
+                      label: 'Download APK',
+                      icon: FontAwesomeIcons.android.data,
+                      onPressed: () => Pressable.open(links['download']),
+                    ),
+                  if (links['source'] != null)
+                    PillButton(
+                      label: 'Source on GitHub',
+                      icon: FontAwesomeIcons.github.data,
+                      variant: PillVariant.outline,
+                      onPressed: () => Pressable.open(links['source']),
+                    ),
+                  PillButton(
+                    label: 'Shareable page',
+                    icon: Icons.link_rounded,
+                    variant: PillVariant.outline,
+                    semanticLabel: 'Open this case study on its own page',
+                    onPressed: () => launchUrl(
+                      Uri.base.resolve(
+                        casePagePath(project['name'] as String? ?? ''),
                       ),
-                    if (links['android'] != null)
-                      PillButton(
-                        label: 'Google Play',
-                        icon: FontAwesomeIcons.googlePlay.data,
-                        variant: PillVariant.outline,
-                        onPressed: () => Pressable.open(links['android']),
-                      ),
-                    if (links['download'] != null)
-                      PillButton(
-                        label: 'Download APK',
-                        icon: FontAwesomeIcons.android.data,
-                        onPressed: () => Pressable.open(links['download']),
-                      ),
-                    if (links['source'] != null)
-                      PillButton(
-                        label: 'Source on GitHub',
-                        icon: FontAwesomeIcons.github.data,
-                        variant: PillVariant.outline,
-                        onPressed: () => Pressable.open(links['source']),
-                      ),
-                  ],
-                ),
-              ],
+                      webOnlyWindowName: '_blank',
+                    ),
+                  ),
+                ],
+              ),
             ],
           ),
         ),

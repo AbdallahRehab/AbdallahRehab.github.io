@@ -25,21 +25,12 @@ class ProjectCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
-    final name = project['name'] as String? ?? 'Project';
-    final domain = project['domain'] as String?;
-    final scale = project['scaleLabel'] as String?;
-    final platforms = (project['platforms'] as List<dynamic>? ?? [])
-        .cast<String>();
-    final impact = (project['impact'] as List<dynamic>? ?? []).cast<String>();
-    final tech = (project['technologies'] as List<dynamic>? ?? [])
-        .cast<String>();
-
     return Reveal(
       delay: Duration(milliseconds: 70 * (index % 2)),
       child: Pressable(
         onTap: onTap,
         focusRadius: Space.radius,
-        semanticLabel: 'Open case study: $name',
+        semanticLabel: 'Open case study: ${project['name'] ?? 'Project'}',
         builder: (context, active) => AnimatedContainer(
           duration: Space.slow,
           curve: Space.easeOut,
@@ -49,103 +40,131 @@ class ProjectCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(Space.radius),
             border: Border.all(color: active ? p.line : p.lineFaint),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
+          child: ProjectCardBody(project: project, active: active),
+        ),
+      ),
+    );
+  }
+}
+
+/// The text of a case-study panel, shared by the grid card and the
+/// full-width featured card.
+class ProjectCardBody extends StatelessWidget {
+  final Map<String, dynamic> project;
+  final bool active;
+
+  /// Pushes the outcome and tags to the bottom edge so cards in a row line
+  /// up. Needs a bounded height.
+  final bool pinFooter;
+
+  const ProjectCardBody({
+    super.key,
+    required this.project,
+    required this.active,
+    this.pinFooter = true,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final name = project['name'] as String? ?? 'Project';
+    final domain = project['domain'] as String?;
+    final scale = project['scaleLabel'] as String?;
+    final platforms = (project['platforms'] as List<dynamic>? ?? [])
+        .cast<String>();
+    final impact = (project['impact'] as List<dynamic>? ?? []).cast<String>();
+    final tech = (project['technologies'] as List<dynamic>? ?? [])
+        .cast<String>();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          name,
-                          style: AppType.h3(
-                            context,
-                            size: AppType.fluid(context, 30, 40),
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          [?domain, ?scale].join('  ·  '),
-                          style: AppType.caption(
-                            context,
-                          ).copyWith(fontSize: 14),
-                        ),
-                      ],
-                    ),
-                  ),
-                  for (final platform in platforms) ...[
-                    const SizedBox(width: 10),
-                    Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: Icon(
-                        platform == 'ios'
-                            ? FontAwesomeIcons.apple.data
-                            : FontAwesomeIcons.android.data,
-                        size: 15,
-                        color: p.inkFaint,
-                        semanticLabel: platform == 'ios' ? 'iOS' : 'Android',
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-              const SizedBox(height: 14),
-              Text(
-                project['context'] as String? ?? '',
-                style: AppType.body(context, size: 15.5),
-                maxLines: 4,
-                overflow: TextOverflow.ellipsis,
-              ),
-              const Spacer(),
-              if (impact.isNotEmpty) ...[
-                const SizedBox(height: 20),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(top: 6),
-                      child: Container(
-                        width: 7,
-                        height: 7,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: p.signal,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        impact.first,
-                        style: AppType.ui(context, size: 15),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-              const SizedBox(height: 18),
-              TagList(tech.take(4).toList()),
-              const SizedBox(height: 24),
-              Row(
-                children: [
                   Text(
-                    'Read case study',
-                    style: AppType.ui(
+                    name,
+                    style: AppType.h3(
                       context,
-                      size: 14,
-                    ).copyWith(fontWeight: FontWeight.w600),
+                      size: AppType.fluid(context, 30, 40),
+                    ),
                   ),
-                  const SizedBox(width: 12),
-                  ArrowCircle(size: 32, active: active),
+                  const SizedBox(height: 6),
+                  Text(
+                    [?domain, ?scale].join('  ·  '),
+                    style: AppType.caption(context).copyWith(fontSize: 14),
+                  ),
                 ],
+              ),
+            ),
+            for (final platform in platforms) ...[
+              const SizedBox(width: 10),
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Icon(
+                  platform == 'ios'
+                      ? FontAwesomeIcons.apple.data
+                      : FontAwesomeIcons.android.data,
+                  size: 15,
+                  color: p.inkFaint,
+                  semanticLabel: platform == 'ios' ? 'iOS' : 'Android',
+                ),
+              ),
+            ],
+          ],
+        ),
+        const SizedBox(height: 14),
+        Text(
+          project['context'] as String? ?? '',
+          style: AppType.body(context, size: 15.5),
+          maxLines: 4,
+          overflow: TextOverflow.ellipsis,
+        ),
+        if (pinFooter) const Spacer(),
+        if (impact.isNotEmpty) ...[
+          const SizedBox(height: 20),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Container(
+                  width: 7,
+                  height: 7,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: p.signal,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(impact.first, style: AppType.ui(context, size: 15)),
               ),
             ],
           ),
+        ],
+        const SizedBox(height: 18),
+        TagList(tech.take(4).toList()),
+        const SizedBox(height: 24),
+        Row(
+          children: [
+            Text(
+              'Read case study',
+              style: AppType.ui(
+                context,
+                size: 14,
+              ).copyWith(fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(width: 12),
+            ArrowCircle(size: 32, active: active),
+          ],
         ),
-      ),
+      ],
     );
   }
 }

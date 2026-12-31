@@ -214,3 +214,25 @@ class _InViewportState extends State<InViewport> {
   Widget build(BuildContext context) =>
       TickerMode(enabled: _visible, child: widget.child);
 }
+
+/// Unfolds [child] below its trigger while [open], easing the height. Under
+/// reduced motion it appears at once ([AnimatedSize] can't take a zero
+/// duration: it re-dirties itself during layout).
+class Unfold extends StatelessWidget {
+  final bool open;
+  final Widget child;
+
+  const Unfold({super.key, required this.open, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final content = open ? child : const SizedBox(width: double.infinity);
+    if (MediaQuery.of(context).disableAnimations) return content;
+    return AnimatedSize(
+      duration: Space.slow,
+      curve: Space.expo,
+      alignment: Alignment.topLeft,
+      child: content,
+    );
+  }
+}

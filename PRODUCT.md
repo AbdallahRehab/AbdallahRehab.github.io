@@ -32,7 +32,7 @@ A personal portfolio site for Abdallah Ali Rehab, Senior Mobile Engineer (Flutte
 - Content for case studies is data-driven: `assets/config.json` holds project context/challenge/contribution/impact/technologies/store links, editable without touching Dart code.
 - Copy for Hero/About/Experience/Skills is sourced from Abdallah's CV and lives directly in the corresponding widgets under `lib/features/`, not in shared config.
 - The CV is served as a static file at the site root (`web/cv.pdf`) and downloaded via `Uri.base.resolve('cv.pdf')`.
-- Contact happens two ways: an in-page form that opens a `mailto:` draft to abdorehab95@gmail.com, and direct social links (LinkedIn, GitHub) in the hero/footer.
+- Contact happens two ways: an in-page form that opens a `mailto:` draft to abdorehab95@gmail.com, and direct links (LinkedIn, GitHub, X, WhatsApp, phone) in the hero and contact band. "Book a call" opens WhatsApp with the first message written.
 - Theme preference (dark/light) persists via `shared_preferences`; dark is the default (`isDarkMode` defaults to `true`).
 - Deployed to GitHub Pages via GitHub Actions on push to `main`; manual build is `flutter build web --release --base-href "/"`.
 
@@ -51,11 +51,14 @@ A personal portfolio site for Abdallah Ali Rehab, Senior Mobile Engineer (Flutte
 
 ## Evidence on Hand
 
-- Six real case studies in `assets/config.json`: WalaOne (3M+ users), Doam (1.2M+ users, government partnership), Saudi German Health (3.5M+ users, current role), WalaPlus (3M+ users), WEDDnGO (Egypt's largest wedding marketplace, Shark Tank Egypt), PDentalCore (freelance, end-to-end delivery).
+- Seven real case studies in `assets/config.json`: Daftary (open source, personal finance), WalaOne (3M+ users), Doam (1.2M+ users, government partnership), Saudi German Health (3.5M+ users, current role), WalaPlus (4M+ users), WEDDnGO (Egypt's largest wedding marketplace, Shark Tank Egypt), PDentalCore (freelance, end-to-end delivery).
 - Career timeline with dated roles and quantified impact per role (`lib/features/about/timeline_section.dart`).
-- Aggregate impact metrics: 7M+ combined active users, 60% faster load times, 90% test coverage, 70% fewer bug reports (`lib/features/impact/impact_section.dart`).
+- Aggregate impact metrics from the CV: 7M+ combined active users across the WalaPlus apps, 60% faster load times, 90% test coverage, 70% fewer bug reports.
+- AI workflow evidence: `specs/023-bank-sms-import` in the public Daftary repository (spec, decisions, agent briefing, tasks) and release v1.2.0.
+- Four course certificates with issuer validation links (`lib/features/ai/certificate_proof.dart`).
 - CV file at `web/cv.pdf`; avatar image at `assets/images/avatar.jpg`.
-- No testimonials, press quotes (beyond the factual Shark Tank Egypt mention), or client logos are present — future work must not fabricate any.
+- Six LinkedIn recommendations, quoted verbatim (`lib/features/recommendations/recommendations_section.dart`). Excerpts must be exact passages of the published text.
+- No press quotes (beyond the factual Shark Tank Egypt mention) or client logos are present — future work must not fabricate any.
 
 ## Product Principles
 

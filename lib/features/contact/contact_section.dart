@@ -143,8 +143,13 @@ class _Pitch extends StatelessWidget {
       ),
       (
         FontAwesomeIcons.whatsapp.data,
-        'WhatsApp',
+        SiteLinks.whatsAppLabel,
         () => Pressable.open(SiteLinks.whatsApp),
+      ),
+      (
+        Icons.call_outlined,
+        SiteLinks.phoneLabel,
+        () => launchUrl(Uri.parse(SiteLinks.phone)),
       ),
       (FontAwesomeIcons.xTwitter.data, 'X', () => Pressable.open(SiteLinks.x)),
       (
@@ -208,6 +213,14 @@ class _Pitch extends StatelessWidget {
                 size: 52,
                 onInverse: true,
                 onPressed: onCopy,
+              ),
+              PillButton(
+                label: 'Book a call',
+                icon: FontAwesomeIcons.whatsapp.data,
+                variant: PillVariant.inverseOutline,
+                large: true,
+                semanticLabel: 'Book a call on WhatsApp',
+                onPressed: () => Pressable.open(SiteLinks.bookCall),
               ),
             ],
           ),

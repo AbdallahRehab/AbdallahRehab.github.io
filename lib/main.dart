@@ -12,12 +12,14 @@ import 'core/widgets/responsive_layout.dart';
 import 'core/widgets/scroll_to_top_button.dart';
 import 'features/about/about_section.dart';
 import 'features/about/timeline_section.dart';
+import 'features/ai/ai_assisted_section.dart';
 import 'features/contact/contact_section.dart';
-import 'features/home/widgets/ai_assisted_section.dart';
 import 'features/home/widgets/hero_section.dart';
 import 'features/home/widgets/tech_stack_section.dart';
 import 'features/impact/impact_section.dart';
 import 'features/projects/projects_section.dart';
+import 'features/recommendations/recommendations_section.dart';
+import 'features/services/services_section.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -25,9 +27,16 @@ void main() async {
   // screen readers get headings, links and labels without first finding
   // the hidden "Enable accessibility" button.
   SemanticsBinding.instance.ensureSemantics();
-  // Faces ship in assets/google_fonts, so the first frame already renders
-  // in Bricolage/Hanken: no network fetch, no swap, no layout shift.
+  // Faces ship in assets/google_fonts. Wait for them behind the boot screen
+  // so the first frame is already in Bricolage/Hanken: no network fetch, no
+  // fallback-font flash, no layout shift.
   GoogleFonts.config.allowRuntimeFetching = false;
+  await GoogleFonts.pendingFonts([
+    GoogleFonts.bricolageGrotesque(fontWeight: FontWeight.w500),
+    GoogleFonts.hankenGrotesk(fontWeight: FontWeight.w400),
+    GoogleFonts.hankenGrotesk(fontWeight: FontWeight.w500),
+    GoogleFonts.hankenGrotesk(fontWeight: FontWeight.w600),
+  ]);
   _registerFontLicenses();
   final prefs = await SharedPreferences.getInstance();
   // No saved choice yet: follow the visitor's OS/browser preference.
@@ -118,8 +127,12 @@ class _HomePageState extends State<HomePage> {
   final ScrollController _scrollController = ScrollController();
 
   /// Section anchors in page order: hero, about, scale, experience, work,
-  /// skills, contact. Indexes match [PortfolioAppBar.navItems].
-  final List<GlobalKey> _keys = List.generate(7, (_) => GlobalKey());
+  /// services, skills, AI, recommendations, contact. Indexes match
+  /// [PortfolioAppBar.navItems].
+  final List<GlobalKey> _keys = List.generate(
+    PortfolioAppBar.sectionCount,
+    (_) => GlobalKey(),
+  );
 
   int _activeSection = 0;
   bool _showScrollToTop = false;
@@ -209,7 +222,8 @@ class _HomePageState extends State<HomePage> {
                       children: [
                         HeroSection(
                           key: _keys[0],
-                          onViewWork: () => _scrollToSection(4),
+                          onViewWork: () =>
+                              _scrollToSection(PortfolioAppBar.workIndex),
                           onContact: () =>
                               _scrollToSection(PortfolioAppBar.contactIndex),
                         ),
@@ -217,9 +231,11 @@ class _HomePageState extends State<HomePage> {
                         ImpactSection(key: _keys[2]),
                         TimelineSection(key: _keys[3]),
                         ProjectsSection(key: _keys[4]),
-                        TechStackSection(key: _keys[5]),
-                        const AiAssistedSection(),
-                        ContactSection(key: _keys[6]),
+                        ServicesSection(key: _keys[5]),
+                        TechStackSection(key: _keys[6]),
+                        AiAssistedSection(key: _keys[7]),
+                        RecommendationsSection(key: _keys[8]),
+                        ContactSection(key: _keys[9]),
                         Footer(onBackToTop: _scrollToTop),
                       ],
                     ),

@@ -36,14 +36,14 @@ class TimelineSection extends StatelessWidget {
       company: 'WalaPlus',
       summary:
           'Built and scaled WalaOne, WalaPlus, and Doam — loyalty & rewards '
-          'products reaching 3M+ active users with 4.5+ app store ratings.',
+          'products reaching 7M+ active users with 4.5+ app store ratings.',
       bullets: [
         'Initiated and led Doam from scratch — architecture, CI/CD pipelines, and coding standards — serving 1.2M+ users.',
         'Enhanced performance via caching, API optimization, and refactoring, achieving up to 60% faster load times.',
         'Implemented unit testing with Mocktail, reaching up to 90% code coverage and cutting bug reports by 70%.',
         'Introduced modular architecture and a threat model hardening apps against reverse engineering and MiTM attacks.',
       ],
-      metrics: ['3M+ users', '60% faster', '90% test coverage'],
+      metrics: ['7M+ users', '60% faster', '90% test coverage'],
     ),
     _TimelineEntry(
       period: 'Dec 2020 — Dec 2022',
@@ -152,7 +152,8 @@ class _TimelineItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
-    final railX = wide ? _metaWidth : 0.0;
+    // Narrow: inset by the node's radius so the Stack doesn't clip it.
+    final railX = wide ? _metaWidth : 5.0;
     final padTop = isFirst ? 8.0 : 32.0;
     final titleSize = AppType.fluid(context, 21, 24);
 
@@ -278,7 +279,7 @@ class _TimelineItem extends StatelessWidget {
                         ],
                       )
                     : Padding(
-                        padding: const EdgeInsets.only(left: 28),
+                        padding: const EdgeInsets.only(left: 32),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [meta, const SizedBox(height: 14), body],

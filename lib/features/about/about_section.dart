@@ -12,7 +12,7 @@ class AboutSection extends StatelessWidget {
     _Pillar(
       title: 'Scale',
       body:
-          'Built and maintained Flutter apps serving 3M+ active users across '
+          'Built and maintained Flutter apps serving 7M+ active users across '
           'loyalty & rewards platforms, plus a large-scale healthcare application.',
     ),
     _Pillar(

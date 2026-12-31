@@ -28,12 +28,16 @@ class PortfolioAppBar extends StatefulWidget {
   static const navItems = <(String, int)>[
     ('About', 1),
     ('Experience', 3),
-    ('Work', 4),
-    ('Skills', 5),
-    ('Contact', 6),
+    ('Work', workIndex),
+    ('Services', 5),
+    ('Skills', 6),
+    ('AI', 7),
+    ('Contact', contactIndex),
   ];
 
-  static const contactIndex = 6;
+  static const workIndex = 4;
+  static const contactIndex = 9;
+  static const sectionCount = 10;
 
   @override
   State<PortfolioAppBar> createState() => _PortfolioAppBarState();
@@ -50,7 +54,7 @@ class _PortfolioAppBarState extends State<PortfolioAppBar> {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
-    final wide = context.screenWidth > 860;
+    final wide = context.screenWidth > 940;
     final g = Space.gutter(context);
 
     return Material(

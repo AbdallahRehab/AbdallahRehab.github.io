@@ -29,7 +29,7 @@ A premium personal portfolio website built with Flutter Web, showcasing the work
 - **Responsive Breakpoints**: [responsive_framework](https://pub.dev/packages/responsive_framework)
 - **Styling**: Custom theme system (`AppTheme`), no glassmorphism/heavy gradients
 - **Icons**: FontAwesome & Material Icons
-- **Typography**: Google Fonts (Outfit)
+- **Typography**: Bricolage Grotesque + Hanken Grotesk, bundled in `assets/google_fonts`
 
 ## 📂 Project Structure
 
@@ -37,14 +37,23 @@ A premium personal portfolio website built with Flutter Web, showcasing the work
 lib/
 ├── core/
 │   ├── theme/          # AppTheme (theme-aware color tokens)
-│   └── widgets/        # Reusable widgets (GlassButton, SocialIcon, PortfolioAppBar, etc.)
+│   └── widgets/        # Reusable widgets (Section, Reveal, Pressable, PillButton, PortfolioAppBar, etc.)
 ├── features/
-│   ├── home/           # Hero section, Starfield background, Skills
+│   ├── home/           # Hero, Skills, AI-assisted engineering
 │   ├── about/          # About narrative, Experience timeline
+│   ├── impact/         # Users-per-product chart
 │   ├── projects/       # Project grid and case-study modal
 │   └── contact/        # Contact form
 └── main.dart           # Entry point, section ordering, scroll/nav wiring
 ```
+
+Each project also has a static page at `/work/<slug>/` for search engines and for sharing. After editing `assets/config.json`, regenerate them (a test fails if they are stale):
+
+```bash
+fvm dart run tool/build_case_pages.dart
+```
+
+Link-preview images live in `web/og/` as `<slug>.png`, 1200x630.
 
 Project case-study content lives in `assets/config.json` — update it to add/remove/edit projects without touching Dart code.
 
