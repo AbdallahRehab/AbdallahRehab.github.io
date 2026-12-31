@@ -507,7 +507,7 @@ class _Ledger extends StatelessWidget {
       ('Currently — ', 'MEGAMIND IT Solutions, Cairo'),
       ('Previously — ', 'WalaPlus, Riyadh'),
       ('', 'WEDDnGO, Cairo'),
-      ('Open to — ', 'senior and lead roles, freelance builds'),
+      ('Open to — ', 'senior mobile roles, freelance builds'),
       ('Available — ', 'remote, hybrid or on-site'),
     ];
     return Container(

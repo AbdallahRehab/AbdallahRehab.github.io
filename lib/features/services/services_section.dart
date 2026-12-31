@@ -58,7 +58,7 @@ class ServicesSection extends StatelessWidget {
           SectionHeader(
             title: 'What I can take on',
             lead:
-                'Open to senior and lead mobile roles, and to freelance '
+                'Open to senior mobile roles and freelance '
                 'builds, whether remote, hybrid or on-site. Each of these is '
                 'work I have already shipped.',
             trailing: PillButton(
